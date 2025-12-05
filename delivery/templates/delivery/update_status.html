@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h3>Update Status for Delivery #{{ delivery.delivery_id }}</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Status</label>
+        <input type="text" name="status" required>
+
+        <button type="submit">Update</button>
+
+        <a href="{% url 'delivery:delivery_detail' delivery.delivery_id %}"
+           class="button"
+           style="background-color: #6c757d;">
+           Cancel
+        </a>
+    </form>
+{% endblock %}

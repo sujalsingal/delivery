@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery App</title>
+
+    {% if messages %}
+        <style>
+            .alert {
+                padding: 10px 15px;
+                margin-bottom: 15px;
+                border-radius: 5px;
+                font-weight: bold;
+            }
+            .alert-success { background-color: #d4edda; color: #155724; }
+            .alert-error { background-color: #f8d7da; color: #721c24; }
+        </style>
+    {% endif %}
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background: #007bff;
+            padding: 12px 0;
+            text-align: center;
+        }
+
+        .navbar a {
+            color: white;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 20px 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        h1, h3 {
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        a.button, button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        a.button:hover, button:hover {
+            background-color: #0056b3;
+        }
+
+        form input[type="text"], form input[type="number"] {
+            width: 100%;
+            padding: 8px 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 12px;
+            background: #e9ecef;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ Navbar -->
+    <div class="navbar">
+        <a href="{% url 'delivery:index' %}">Home</a>
+        <a href="{% url 'delivery:add_delivery' %}">Add Delivery</a>
+    </div>
+
+    <div class="container">
+        <h1>Delivery Management System</h1>
+
+        <!-- ✅ Django Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>

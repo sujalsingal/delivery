@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h3>Delivery for {{ delivery.customer_name }}</h3>
+    <p><strong>Address:</strong> {{ delivery.address }}</p>
+    <p><strong>Phone:</strong> {{ delivery.phone_number }}</p>
+
+    <h4>Status Updates:</h4>
+    <ul>
+        {% for status in status_updates %}
+            <li>{{ status.status }} - {{ status.updated_at }}</li>
+        {% empty %}
+            <li>No status updates.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'delivery:update_delivery_status' delivery.delivery_id %}" class="button">Update Status</a>
+
+    <a href="{% url 'delivery:delete_delivery' delivery.delivery_id %}" 
+       class="button" style="background-color: #dc3545;">
+       Delete Delivery
+    </a>
+
+    <a href="{% url 'delivery:index' %}" 
+       class="button" style="background-color: #6c757d;">
+       Back
+    </a>
+{% endblock %}

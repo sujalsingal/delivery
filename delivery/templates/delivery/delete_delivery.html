@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h3>Are you sure you want to delete this delivery?</h3>
+    <p><strong>{{ delivery.customer_name }}</strong> - {{ delivery.address }}</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background-color: #dc3545;">Delete</button>
+       <a href="{% url 'delivery:delivery_detail' delivery.delivery_id %}" class="button" style="background-color: #6c757d;">Cancel</a>
+
+    </form>
+{% endblock %}

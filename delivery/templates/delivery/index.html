@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <form method="get" style="margin-bottom: 20px;">
+        <input type="text" name="q" placeholder="Search by name, address or phone"
+               value="{{ query }}" style="width: 70%; padding: 8px;">
+
+        <button type="submit">Search</button>
+
+        {% if query %}
+            <a href="{% url 'delivery:index' %}" style="margin-left: 10px; color: red;">
+                Clear
+            </a>
+        {% endif %}
+    </form>
+
+    <a href="{% url 'delivery:add_delivery' %}" class="button">
+        Add New Delivery
+    </a>
+
+    <ul>
+        {% for delivery in deliveries %}
+            <li>
+                <a href="{% url 'delivery:delivery_detail' delivery.delivery_id %}">
+                    {{ delivery.customer_name }} -
+                    {{ delivery.address }} -
+                    {{ delivery.phone_number }}
+                </a>
+            </li>
+        {% empty %}
+            <li>No deliveries found.</li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}
